@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="pageTitle">Akademik məsləhətçi: qayda əsaslı ekspert sistem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --bg: #F5F7FB;
+      --sf: #fff;
+      --ink: #10243E;
+      --mu: #566678;
+      --ln: #DCE3EC;
+      --ac: #2446C8;
+      --acs: #E6EBFB;
+      --hi: #C93450;
+      --md: #A8660A;
+      --lo: #1B7F5F;
+      --hero: #10243E;
+      --hi2: #F2B31B;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0C1520;
+        --sf: #152130;
+        --ink: #E8EEF5;
+        --mu: #97A8B9;
+        --ln: #27384A;
+        --ac: #7C9BFF;
+        --acs: #1E2D52;
+        --hi: #FF8798;
+        --md: #EDB45E;
+        --lo: #5CCBA0;
+        --hero: #08101A;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0C1520;
+      --sf: #152130;
+      --ink: #E8EEF5;
+      --mu: #97A8B9;
+      --ln: #27384A;
+      --ac: #7C9BFF;
+      --acs: #1E2D52;
+      --hi: #FF8798;
+      --md: #EDB45E;
+      --lo: #5CCBA0;
+      --hero: #08101A;
+      color-scheme: dark
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-padding-top: 70px;
+      scroll-behavior: smooth
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+      line-height: 1.15;
+      margin: 0
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--hi2);
+      outline-offset: 2px
+    }
+
+    .w {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--hero);
+      color: #fff;
+      padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    .top .w {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px
+    }
+
+    .header-tools,
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font: 700 18px "Bricolage Grotesque", sans-serif;
+      text-decoration: none
+    }
+
+    .brand i {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--hi2);
+      display: block;
+      box-shadow: 6px 6px 0 -1px #5B7BFF
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 14px
+    }
+
+    nav a {
+      text-decoration: none;
+      opacity: .85
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline
+    }
+
+    .header-actions select,
+    .theme-toggle {
+      min-height: 36px;
+      border: 1px solid #496078;
+      border-radius: 8px;
+      background: #1B3552;
+      color: #fff;
+      font: inherit
+    }
+
+    .header-actions select {
+      padding: 5px 8px
+    }
+
+    .theme-toggle {
+      display: grid;
+      width: 38px;
+      place-items: center;
+      font-size: 18px;
+      cursor: pointer
+    }
+
+    .theme-toggle:hover,
+    .header-actions select:hover {
+      border-color: var(--hi2)
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - 56px);
+      min-height: calc(100svh - 56px);
+      background: var(--hero);
+      color: #fff;
+      padding: clamp(36px, 6vh, 56px) 0
+    }
+
+    .hero .w {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5.4vw, 58px);
+      letter-spacing: -.02em
+    }
+
+    .hero p {
+      color: #B9C7D8;
+      max-width: 46ch;
+      font-size: 18px;
+      margin: 18px 0 26px
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--hi2);
+      color: #10243E;
+      font: 600 16px "IBM Plex Sans", sans-serif;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      filter: brightness(1.07)
+    }
+
+    .btn.g {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ln)
+    }
+
+    .chain {
+      display: grid;
+      gap: 10px
+    }
+
+    .node {
+      background: #1B3552;
+      border: 1px solid #2E4C6E;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: #fff
+    }
+
+    .node small {
+      display: block;
+      color: #9FB3C8;
+      font-size: 12.5px
+    }
+
+    .node.d {
+      margin-left: 28px;
+      background: #24437A;
+      border-color: #4C6EC4
+    }
+
+    .node.a {
+      margin-left: 56px;
+      background: var(--hi2);
+      color: #10243E;
+      border-color: var(--hi2)
+    }
+
+    .node.a small {
+      color: #4A3B0A
+    }
+
+    @media(max-width:820px) {
+      .hero .w {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        padding: 40px 0 48px
+      }
+
+    }
+
+    section {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(32px, 5vh, 48px) 0
+    }
+
+    section > .w {
+      width: 100%
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      margin-bottom: 8px
+    }
+
+    .lead {
+      color: var(--mu);
+      max-width: 60ch;
+      margin: 0 0 clamp(18px, 3vh, 24px)
+    }
+
+    .tool {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 20px;
+      align-items: start
+    }
+
+    @media(max-width:860px) {
+      .tool {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: var(--sf);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: clamp(18px, 2vw, 22px)
+    }
+
+    .pre {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--mu)
+    }
+
+    .pre button {
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer
+    }
+
+    .pre button:hover {
+      border-color: var(--ac)
+    }
+
+    .steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px
+    }
+
+    .steps button {
+      flex: 1;
+      border: 0;
+      border-top: 4px solid var(--ln);
+      background: none;
+      color: var(--mu);
+      padding: 8px 0 0;
+      font: inherit;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer
+    }
+
+    .steps button[aria-current=step] {
+      border-color: var(--ac);
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .steps button.done {
+      border-color: var(--lo)
+    }
+
+    .f {
+      margin: 0 0 20px;
+      border: 0;
+      padding: 0
+    }
+
+    .f legend,
+    .f .lb {
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0
+    }
+
+    .f output {
+      font: 700 18px "Bricolage Grotesque", sans-serif;
+      color: var(--ac)
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--ac);
+      height: 28px
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--mu);
+      margin-top: 2px
+    }
+
+    .seg {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .seg label {
+      position: relative;
+      flex: 1;
+      min-width: 64px
+    }
+
+    .seg input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      cursor: pointer
+    }
+
+    .seg span {
+      display: block;
+      text-align: center;
+      border: 1.5px solid var(--ln);
+      border-radius: 9px;
+      padding: 9px 10px;
+      background: var(--bg);
+      font-size: 15px
+    }
+
+    .seg input:checked+span {
+      border-color: var(--ac);
+      background: var(--acs);
+      font-weight: 600
+    }
+
+    .seg input:focus-visible+span {
+      outline: 3px solid var(--hi2);
+      outline-offset: 2px
+    }
+
+    .seg.c label {
+      min-width: 140px
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px
+    }
+
+    .sum {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px
+    }
+
+    @media(max-width:480px) {
+      .sum {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .m {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px
+    }
+
+    .m small {
+      color: var(--mu);
+      font-size: 13px
+    }
+
+    .m b {
+      display: block;
+      font: 700 20px "Bricolage Grotesque", sans-serif
+    }
+
+    .meter {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px
+    }
+
+    .meter i {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--ln);
+      transition: background .25s
+    }
+
+    .meter.l0 i:nth-child(1) {
+      background: var(--lo)
+    }
+
+    .meter.l1 i:nth-child(-n+2) {
+      background: var(--md)
+    }
+
+    .meter.l2 i {
+      background: var(--hi)
+    }
+
+    .adv {
+      border: 1px solid var(--ln);
+      border-left: 5px solid var(--ln);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--sf)
+    }
+
+    .adv.hi {
+      border-left-color: var(--hi)
+    }
+
+    .adv.md {
+      border-left-color: var(--md)
+    }
+
+    .adv.lo {
+      border-left-color: var(--lo)
+    }
+
+    .tag {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .hi .tag {
+      color: var(--hi)
+    }
+
+    .md .tag {
+      color: var(--md)
+    }
+
+    .lo .tag {
+      color: var(--lo)
+    }
+
+    details {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--mu)
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--ac);
+      font-weight: 500
+    }
+
+    code {
+      font: 12.5px ui-monospace, Consolas, monospace;
+      background: var(--bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--ink)
+    }
+
+    .st {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--ln);
+      font-size: 14px
+    }
+
+    .st span {
+      color: var(--mu)
+    }
+
+    .how {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      counter-reset: s
+    }
+
+    @media(max-width:760px) {
+      .how {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .how .card {
+      counter-increment: s
+    }
+
+    .how .card::before {
+      content: counter(s);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ac);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 12px
+    }
+
+    .how h3 {
+      font-size: 20px;
+      margin-bottom: 6px
+    }
+
+    .how p {
+      margin: 0;
+      color: var(--mu);
+      font-size: 15px
+    }
+
+    .bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .bar input[type=search] {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--ln);
+      border-radius: 9px;
+      background: var(--sf);
+      color: var(--ink);
+      font: inherit
+    }
+
+    .bar select {
+      padding: 10px;
+      border: 1px solid var(--ln);
+      border-radius: 9px;
+      background: var(--sf);
+      color: var(--ink);
+      font: inherit
+    }
+
+    .sc {
+      overflow-x: auto;
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      background: var(--sf)
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14.5px;
+      min-width: 560px
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 14px;
+      border-top: 1px solid var(--ln);
+      vertical-align: top
+    }
+
+    th {
+      color: var(--mu);
+      font-weight: 500;
+      border-top: 0
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--mu);
+      font-size: 14px;
+      border-top: 1px solid var(--ln)
+    }
+
+    .empty {
+      color: var(--mu)
+    }
+
+    .sh {
+      font-size: 19px;
+      margin: 20px 0 10px
+    }
+
+    .plan {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--ln);
+      font-size: 14.5px
+    }
+
+    .plan span {
+      color: var(--mu)
+    }
+
+    .chip {
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer
+    }
+
+    .chip:hover {
+      border-color: var(--ac)
+    }
+
+    .acts {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0 4px;
+      flex-wrap: wrap
+    }
+
+    .tree {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0
+    }
+
+    .tree li {
+      margin: 8px 0
+    }
+
+    .sub {
+      margin: 6px 0 0 6px;
+      padding-left: 12px;
+      border-left: 2px solid var(--ln);
+      font-size: 14px;
+      color: var(--mu)
+    }
+
+    .y {
+      color: var(--lo)
+    }
+
+    .n {
+      color: var(--hi)
+    }
+
+    @media(max-width:1000px) {
+      .header-tools nav a:not(:last-child) {
+        display: none
+      }
+    }
+
+    @media print {
+      :root {
+        --bg: #fff;
+        --sf: #fff;
+        --ink: #000;
+        --mu: #444
+      }
+
+      .top,
+      .hero,
+      footer,
+      .acts,
+      .plan button,
+      section:not(#tool),
+      #tool .tool>.card:first-child,
+      #tool h2,
+      #tool .lead {
+        display: none !important
+      }
+
+      .tool {
+        display: block
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="w"><a class="brand" href="#top"><i></i><span data-i18n="brand">Məsləhətçi</span></a>
+      <div class="header-tools">
+        <nav><a href="#how" data-i18n="navHow">Necə işləyir</a><a href="#bc" data-i18n="navProof">Sübut ağacı</a><a
+            href="#kb" data-i18n="navKb">Bilik bazası</a><a href="#test" data-i18n="navTests">Testlər</a><a
+            href="#tool" data-i18n="navTool">Sistemi sına</a></nav>
+        <div class="header-actions">
+          <label class="sr-only" for="language" data-i18n="languageLabel">Dil</label>
+          <select id="language" aria-label="Dil" data-i18n-aria="languageLabel">
+            <option value="az">AZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Qaranlıq rejimi aktiv et"
+            title="Qaranlıq rejimi aktiv et">☾</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div id="top" class="hero">
+    <div class="w">
+      <div>
+        <div style="color:#F2B31B;font-weight:600;margin-bottom:10px" data-i18n="heroEyebrow">Designing a Rule-Based Expert System for Student Advising</div>
+        <h1 data-i18n="heroTitle">Hansı fənni, hansı yolu seçməli?</h1>
+        <p data-i18n="heroText">Göstəricilərinizi daxil edin. Ekspert sistem qaydaları işlədir, prioritetli tövsiyələr verir və hər birinin səbəbini göstərir.</p><a class="btn" href="#tool" data-i18n="heroCta">Məsləhət al</a>
+      </div>
+      <div class="chain" aria-label="Qaydaların zəncirvari işləməsinə nümunə" data-i18n-aria="chainLabel">
+        <div class="node"><span data-i18n="heroFact">GPA 1.8, borc 3</span><small data-i18n="heroFactCaption">daxil edilən faktlar</small></div>
+        <div class="node d"><span data-i18n="heroRisk">risk: yüksək</span><small data-i18n="heroRiskCaption">D5 və D6 qaydaları bu nəticəni çıxardı</small></div>
+        <div class="node a"><span data-i18n="heroAdvice">Təcili görüş planı</span><small data-i18n="heroAdviceCaption">A1 qaydası tövsiyə verdi</small></div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <section id="tool">
+      <div class="w">
+        <h2 data-i18n="toolTitle">Sistemi sınayın</h2>
+        <p class="lead" data-i18n="toolLead">Üç qısa addımda məlumatları daxil edin. Nəticə hər dəyişiklikdə dərhal yenilənir.</p>
+        <div class="tool">
+          <div class="card">
+            <div class="pre"><span data-i18n="examples">Nümunə:</span><button data-p="1" data-i18n="exampleRisk">Risk altında</button><button data-p="2" data-i18n="exampleProgrammer">Fərqlənən proqramçı</button><button data-p="3" data-i18n="exampleMasters">Magistraturaya hazırlaşan</button></div>
+            <div class="steps" id="steps"></div>
+            <div id="form"></div>
+            <div class="nav"><button class="btn g" id="back" data-i18n="back">Geri</button><button class="btn" id="next">Növbəti</button>
+            </div>
+          </div>
+          <div class="card" id="out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section id="how" style="background:var(--sf)">
+      <div class="w">
+        <h2 data-i18n="howTitle">Sistem necə qərar verir</h2>
+        <p class="lead" data-i18n="howLead">Mühərrik bilik bazasındakı qaydaları təkrar-təkrar yoxlayır və yeni fakt yaranmayanda dayanır.
+        </p>
+        <div class="how">
+          <div class="card">
+            <h3 data-i18n="factsTitle">Faktlar</h3>
+            <p data-i18n="factsText">GPA, borclar, davamiyyət, iş saatı və maraq sahəsi kimi daxil edilən məlumatlar işçi yaddaşa yazılır.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="rulesTitle">Qaydalar</h3>
+            <p data-i18n="rulesText">Hər qayda “ƏGƏR şərt, ONDA nəticə” formasındadır. İşə düşən qayda yeni fakt əlavə edə bilər və bu da
+              növbəti qaydaları işə sala bilər.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="adviceTitle">Tövsiyə və izah</h3>
+            <p data-i18n="adviceText">Tövsiyələr prioritetə görə sıralanır. Hər biri üçün hansı qaydanın və hansı şərtlərin işlədiyi
+              göstərilir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="bc">
+      <div class="w">
+        <h2 data-i18n="proofTitle">Niyə işlədi, niyə işləmədi?</h2>
+        <p class="lead" data-i18n="proofLead">Geriyə zəncirləmə: bir qayda seçin, sistem onun nəticəsini sübut etmək üçün lazım olan şərtləri
+          cari məlumatlarınızla yoxlasın.</p>
+        <div class="bar"><select id="goalSel" aria-label="Yoxlanacaq qayda" data-i18n-aria="proofSelectLabel"></select></div>
+        <div class="card" id="proof" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="kb">
+      <div class="w">
+        <h2 data-i18n="kbTitle">Bilik bazası</h2>
+        <p class="lead" id="kbc"></p>
+        <div class="bar"><input type="search" id="q" placeholder="Qayda axtar, məsələn: GPA" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel"
+            aria-label="Qayda axtar"><select id="ty" aria-label="Növ" data-i18n-aria="filterLabel">
+            <option value="" data-i18n="filterAll">Hamısı</option>
+            <option value="fakt" data-i18n="filterFacts">Yeni fakt çıxaran</option>
+            <option value="tövsiyə" data-i18n="filterAdvice">Tövsiyə verən</option>
+          </select></div>
+        <div class="sc">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ad</th>
+                <th>Əgər</th>
+                <th>Onda</th>
+              </tr>
+            </thead>
+            <tbody id="kbt"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="arch">
+      <div class="w">
+        <h2 data-i18n="architectureTitle">Sistemin arxitekturası</h2>
+        <p class="lead" data-i18n="architectureLead">Klassik ekspert sistemin komponentləri və onların bu layihədəki qarşılığı.</p>
+        <div class="sc">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="component">Komponent</th>
+                <th data-i18n="purpose">Vəzifəsi</th>
+                <th data-i18n="inProject">Bu layihədə</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="archKnowledge">Bilik bazası</td>
+                <td data-i18n="archKnowledgePurpose">Sahə biliyini saxlayır</td>
+                <td data-i18n="archKnowledgeProject">ƏGƏR–ONDA qaydaları (DERIVE və ADVICE)</td>
+              </tr>
+              <tr>
+                <td data-i18n="archMemory">İşçi yaddaş</td>
+                <td data-i18n="archMemoryPurpose">Cari faktları saxlayır</td>
+                <td data-i18n="archMemoryProject">Tələbənin göstəriciləri və çıxarılan faktlar</td>
+              </tr>
+              <tr>
+                <td data-i18n="archEngine">Nəticə çıxarma mühərriki</td>
+                <td data-i18n="archEnginePurpose">Qaydaları işə salır</td>
+                <td data-i18n="archEngineProject">İrəli və geriyə zəncirləmə</td>
+              </tr>
+              <tr>
+                <td data-i18n="archConflict">Konfliktlərin həlli</td>
+                <td data-i18n="archConflictPurpose">Qaydaların işləmə və nəticələrin göstərilmə qaydasını müəyyən edir</td>
+                <td data-i18n="archConflictProject">Hər qayda bir dəfə işləyir, tövsiyələr prioritetə görə sıralanır</td>
+              </tr>
+              <tr>
+                <td data-i18n="archExplanation">İzah alt sistemi</td>
+                <td data-i18n="archExplanationPurpose">Qərarı əsaslandırır</td>
+                <td data-i18n="archExplanationProject">"Niyə bu tövsiyə?", nəticə izi və sübut ağacı</td>
+              </tr>
+              <tr>
+                <td data-i18n="archInterface">İstifadəçi interfeysi</td>
+                <td data-i18n="archInterfacePurpose">Məlumat alır, nəticə göstərir</td>
+                <td data-i18n="archInterfaceProject">Addım-addım forma və hesabat</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lead" style="margin-top:20px" data-i18n="limitations">Məhdudiyyətlər: qaydalar və hədlər nümunəvidir, universitetin rəsmi
+          əsasnaməsi ilə yoxlanmalıdır. Sistem qeyri-müəyyənliyi (ehtimal, əminlik dərəcəsi) nəzərə almır.</p>
+      </div>
+    </section>
+    <section id="test">
+      <div class="w">
+        <h2 data-i18n="testsTitle">Test ssenariləri</h2>
+        <p class="lead" id="tc"></p>
+        <div class="sc">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="scenario">Ssenari</th>
+                <th data-i18n="shouldFire">İşləməlidir</th>
+                <th data-i18n="shouldNotFire">İşləməməlidir</th>
+                <th data-i18n="result">Nəticə</th>
+              </tr>
+            </thead>
+            <tbody id="tt"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="w" data-i18n="footer">Tədris layihəsi: qayda əsaslı ekspert sistem. Tövsiyələr istiqamətverici xarakter daşıyır. Rəsmi
+      qərar üçün dekanlığa və akademik məsləhətçiyə müraciət edin.</div>
+  </footer>
+  <script>
+    var DERIVE = [
+      ["D1", "Əla göstərici", "gpa>=3.5", "standing=excellent"],
+      ["D2", "Yaxşı göstərici", "gpa>=2.5 & gpa<3.5", "standing=good"],
+      ["D3", "Qənaətbəxş göstərici", "gpa>=2.0 & gpa<2.5", "standing=satisfactory"],
+      ["D4", "Qeyri-qənaətbəxş göstərici", "gpa<2.0", "standing=unsatisfactory"],
+      ["D5", "Aşağı GPA riski", "standing==unsatisfactory", "risk=high"],
+      ["D6", "Çoxlu borc riski", "failed>=2", "risk=high"],
+      ["D7", "Davamiyyət riski", "attendance<75", "risk=high"],
+      ["D8", "Yüklənmə riski", "workhours>=20 & gpa<3.0", "overload=yes"],
+      ["D9", "Fərqlənmə namizədi", "standing==excellent & attendance>=85 & failed==0", "honors=eligible"]];
+    var ADVICE = [
+      ["A1", "Təcili görüş", "risk==high", "!hi|Akademik məsləhətçi ilə bu həftə görüşün və semestr üçün yazılı bərpa planı qurun."],
+      ["A2", "Bir borc", "failed==1", "!md|Borcunuz olan fənnə ilk imkanda yenidən qeydiyyatdan keçin və dərs materiallarını əvvəlcədən təkrarlayın."],
+      ["A3", "Buraxılış işi", "year==4 & failed>=1", "!hi|Borclar bağlanmasa, buraxılış işinə buraxılmaya bilərsiniz. İlk növbədə borclarınızı bağlayın."],
+      ["A4", "Davamiyyət", "attendance<75", "!hi|Davamiyyət 75%-dən aşağıdır və imtahana buraxılmamaq riski var. Buraxdığınız dərslərlə bağlı müəllimlə danışın."],
+      ["A5", "İş yükü", "overload==yes", "!md|Həftəlik iş saatını azaltmağı və ya çevik qrafikə keçməyi düşünün. İş yükü ballarınıza təsir edə bilər."],
+      ["A6", "Təqaüd riski", "scholarship==yes & gpa<2.5", "!hi|GPA 2.5-dən aşağıdır və təqaüdü itirmək riski var. Təqaüd şərtlərini dekanlıqdan dəqiqləşdirin."],
+      ["A7", "Fərqlənmə", "honors==eligible", "!lo|Fərqlənmə təqaüdü və tədqiqat qrupuna qoşulmaq üçün müraciət edin."],
+      ["A8", "Proqram təminatı yolu", "interest==software & progpass==yes", "!lo|Backend yönümlü seçmə fənn götürün (C#, ASP.NET), GitHub-da portfolio yaradın və yay təcrübə proqramı axtarın."],
+      ["A9", "Proqramlaşdırma əsası", "interest==software & progpass==no", "!md|Əvvəlcə proqramlaşdırma əsaslarını təkrar edin və kiçik layihələr yazın, sonra seçmə fənlərə keçin."],
+      ["A10", "Şəbəkə yolu", "interest==network & year>=2", "!lo|Şəbəkə laboratoriyasında iştirak edin və CCNA səviyyəli kursa hazırlaşın."],
+      ["A11", "Təhlükəsizlik yolu", "interest==security & mathpass==yes", "!lo|Kriptoqrafiya üzrə seçmə fənn götürün və CTF yarışlarında iştirak edin."],
+      ["A12", "Təhlükəsizlik və riyaziyyat", "interest==security & mathpass==no", "!md|Kriptoqrafiyadan əvvəl diskret riyaziyyatı gücləndirin, çünki bu sahənin əsasını təşkil edir."],
+      ["A13", "Data yolu", "interest==data & mathpass==yes", "!lo|Statistika, Python və maşın öyrənməsi kurslarına yazılın, açıq məlumat bazaları ilə kiçik layihə hazırlayın."],
+      ["A14", "Data və riyaziyyat", "interest==data & mathpass==no", "!md|Data (verilənlər) sahəsi üçün əvvəlcə riyaziyyat və statistika əsaslarını tamamlayın."],
+      ["A15", "Biznes yolu", "interest==business", "!lo|Biznes modelləşdirmə fənninə diqqət yetirin və startap müsabiqələrində komandaya qoşulun."],
+      ["A16", "Magistratura hazırlığı", "goal==master & gpa>=3.0", "!lo|IELTS hazırlığına başlayın, tövsiyə məktubları və qrant imkanlarını araşdırın."],
+      ["A17", "Magistratura GPA", "goal==master & gpa<3.0", "!md|Magistratura üçün GPA-nı ən azı 3.0 səviyyəsinə qaldırmağı hədəfləyin. Seçmə fənləri diqqətlə seçin."],
+      ["A18", "İşə hazırlıq", "goal==job & year>=3", "!lo|Təcrübə proqramı tapın, CV və portfolio hazırlayın, sahənizə uyğun müsahibəyə hazırlaşın."],
+      ["A19", "Startap", "goal==startup", "!lo|MVP hazırlayın, mentor tapın və komanda ilə təqdimat məşqi edin."],
+      ["A20", "Əlavə yük", "standing!=satisfactory & risk!=high & failed==0 & attendance>=80 & workhours<10 & year<=2", "!lo|Göstəricilər yaxşıdır və boş vaxt var. Əlavə bir seçmə fənn və ya könüllü layihə götürmək mümkündür."],
+      ["A21", "Şəbəkə əsasları", "interest==network & year<2", "!lo|Kompüter şəbəkələrinin əsaslarını öyrənin və Packet Tracer ilə sadə topologiyalar qurun."],
+      ["A22", "Erkən karyera hazırlığı", "goal==job & year<3", "!lo|Kiçik layihələrlə portfolio yığmağa başlayın. Təcrübə proqramına hazırlaşmağın ən yaxşı vaxtıdır."],
+      ["A23", "Davamiyyət həddi", "attendance>=75 & attendance<80", "!md|Davamiyyət 75% həddinə yaxındır. Növbəti dərsləri buraxmamağa çalışın."],
+      ["A24", "Bir neçə borc", "failed>=2", "!hi|Bir neçə borcunuz var. Dekanlıqla təkrar qeydiyyat qrafikini dəqiqləşdirin və borcları prioritet sırası ilə bağlayın."]];
+    var RULES = ADVICE.concat(DERIVE).map(function (a) { return { id: a[0], name: a[1], src: a[2], t: a[3], c: a[2].split("&").map(function (s) { var m = s.trim().match(/^(\w+)\s*(>=|<=|==|!=|>|<)\s*(.+)$/); return { k: m[1], op: m[2], v: m[3] } }) } });
+    var I18N = {
+      az: {
+        pageTitle: "Akademik məsləhətçi: qayda əsaslı ekspert sistem", brand: "Məsləhətçi", languageLabel: "Dil", searchLabel: "Qayda axtar", filterLabel: "Qayda növü",
+        navHow: "Necə işləyir", navProof: "Sübut ağacı", navKb: "Bilik bazası", navTests: "Testlər", navTool: "Sistemi sına",
+        themeDark: "Qaranlıq rejimi aktiv et", themeLight: "İşıqlı rejimi aktiv et",
+        heroEyebrow: "Tələbələr üçün qayda əsaslı akademik məsləhətçi", heroTitle: "Hansı fənni, hansı yolu seçməli?",
+        heroText: "Göstəricilərinizi daxil edin. Ekspert sistem qaydaları işlədir, prioritetli tövsiyələr verir və hər birinin səbəbini göstərir.",
+        heroCta: "Məsləhət al", heroFact: "GPA 1.8, borc 3", heroFactCaption: "daxil edilən faktlar",
+        heroRisk: "risk: yüksək", heroRiskCaption: "D5 və D6 qaydaları bu nəticəni çıxardı",
+        heroAdvice: "Təcili görüş planı", heroAdviceCaption: "A1 qaydası tövsiyə verdi",
+        toolTitle: "Sistemi sınayın", toolLead: "Üç qısa addımda məlumatları daxil edin. Nəticə hər dəyişiklikdə dərhal yenilənir.",
+        examples: "Nümunə:", exampleRisk: "Risk altında", exampleProgrammer: "Fərqlənən proqramçı", exampleMasters: "Magistraturaya hazırlaşan",
+        back: "Geri", next: "Növbəti", seeResult: "Nəticəyə bax",
+        howTitle: "Sistem necə qərar verir", howLead: "Mühərrik bilik bazasındakı qaydaları təkrar-təkrar yoxlayır və yeni fakt yaranmayanda dayanır.",
+        factsTitle: "Faktlar", factsText: "GPA, borclar, davamiyyət, iş saatı və maraq sahəsi kimi daxil edilən məlumatlar işçi yaddaşa yazılır.",
+        rulesTitle: "Qaydalar", rulesText: "Hər qayda “ƏGƏR şərt, ONDA nəticə” formasındadır. İşə düşən qayda yeni fakt əlavə edə bilər və bu da növbəti qaydaları işə sala bilər.",
+        adviceTitle: "Tövsiyə və izah", adviceText: "Tövsiyələr prioritetə görə sıralanır. Hər biri üçün hansı qaydanın və hansı şərtlərin işlədiyi göstərilir.",
+        proofTitle: "Niyə işlədi, niyə işləmədi?", proofLead: "Geriyə zəncirləmə: bir qayda seçin, sistem onun nəticəsini sübut etmək üçün lazım olan şərtləri cari məlumatlarınızla yoxlasın.",
+        kbTitle: "Bilik bazası", searchPlaceholder: "Qayda axtar, məsələn: GPA", filterAll: "Hamısı", filterFacts: "Yeni fakt çıxaran", filterAdvice: "Tövsiyə verən",
+        architectureTitle: "Sistemin arxitekturası", architectureLead: "Klassik ekspert sistemin komponentləri və onların bu layihədəki qarşılığı.",
+        component: "Komponent", purpose: "Vəzifəsi", inProject: "Bu layihədə",
+        archKnowledge: "Bilik bazası", archKnowledgePurpose: "Sahə biliyini saxlayır", archKnowledgeProject: "ƏGƏR–ONDA qaydaları (DERIVE və ADVICE)",
+        archMemory: "İşçi yaddaş", archMemoryPurpose: "Cari faktları saxlayır", archMemoryProject: "Tələbənin göstəriciləri və çıxarılan faktlar",
+        archEngine: "Nəticə çıxarma mühərriki", archEnginePurpose: "Qaydaları işə salır", archEngineProject: "İrəli və geriyə zəncirləmə",
+        archConflict: "Konfliktlərin həlli", archConflictPurpose: "Qaydaların işləmə və nəticələrin göstərilmə qaydasını müəyyən edir", archConflictProject: "Hər qayda bir dəfə işləyir, tövsiyələr prioritetə görə sıralanır",
+        archExplanation: "İzah alt sistemi", archExplanationPurpose: "Qərarı əsaslandırır", archExplanationProject: "“Niyə bu tövsiyə?”, nəticə izi və sübut ağacı",
+        archInterface: "İstifadəçi interfeysi", archInterfacePurpose: "Məlumat alır, nəticə göstərir", archInterfaceProject: "Addım-addım forma və hesabat",
+        limitations: "Məhdudiyyətlər: qaydalar və hədlər nümunəvidir, universitetin rəsmi əsasnaməsi ilə yoxlanmalıdır. Sistem qeyri-müəyyənliyi (ehtimal, əminlik dərəcəsi) nəzərə almır.",
+        testsTitle: "Test ssenariləri", scenario: "Ssenari", shouldFire: "İşləməlidir", shouldNotFire: "İşləməməlidir", result: "Nəticə",
+        footer: "Tədris layihəsi: qayda əsaslı ekspert sistem. Tövsiyələr istiqamətverici xarakter daşıyır. Rəsmi qərar üçün dekanlığa və akademik məsləhətçiyə müraciət edin.",
+        fieldYear: "Kurs", fieldGpa: "GPA", fieldFailed: "Borc fənn sayı", fieldAttendance: "Davamiyyət", fieldWorkhours: "Həftəlik iş saatı",
+        fieldScholarship: "Təqaüd alırsınız?", fieldProgpass: "Proqramlaşdırma fənnindən keçmisiniz?", fieldMathpass: "Riyaziyyat fənnindən keçmisiniz?",
+        fieldInterest: "Maraq sahəsi", fieldGoal: "Əsas məqsəd", hintGpa: "Cari ümumi orta bal", hintAttendance: "75%-dən aşağı olduqda imtahana buraxılmamaq riski yaranır",
+        optionYes: "Bəli", optionNo: "Xeyr", optionSoftware: "Proqram təminatı", optionNetwork: "Şəbəkələr", optionSecurity: "Kibertəhlükəsizlik",
+        optionData: "Data və süni intellekt", optionBusiness: "Biznes və startap", optionJob: "İşə düzəlmək", optionMaster: "Magistratura", optionStartup: "Startap qurmaq", hoursUnit: " saat", andWord: "və",
+        stepAcademic: "Akademik", stepLife: "Həyat və iş", stepFuture: "Gələcək",
+        fieldNames: { year: "kurs", gpa: "GPA", failed: "borc", attendance: "davamiyyət", workhours: "iş saatı", interest: "maraq", goal: "məqsəd", progpass: "proqramlaşdırma", mathpass: "riyaziyyat", scholarship: "təqaüd", standing: "vəziyyət", risk: "risk", overload: "yüklənmə", honors: "fərqlənmə" },
+        valueNames: { excellent: "əla", good: "yaxşı", satisfactory: "qənaətbəxş", unsatisfactory: "qeyri-qənaətbəxş", high: "yüksək", yes: "bəli", no: "xeyr", eligible: "namizəd", software: "proqram təminatı", network: "şəbəkələr", security: "kibertəhlükəsizlik", data: "data və süni intellekt", business: "biznes", job: "işə düzəlmək", master: "magistratura", startup: "startap", yoxdur: "yoxdur" },
+        ruleNames: {
+          D1: "Əla göstərici", D2: "Yaxşı göstərici", D3: "Qənaətbəxş göstərici", D4: "Qeyri-qənaətbəxş göstərici", D5: "Aşağı GPA riski", D6: "Çoxlu borc riski", D7: "Davamiyyət riski", D8: "Yüklənmə riski", D9: "Fərqlənmə namizədi",
+          A1: "Təcili görüş", A2: "Bir borc", A3: "Buraxılış işi", A4: "Davamiyyət", A5: "İş yükü", A6: "Təqaüd riski", A7: "Fərqlənmə", A8: "Proqram təminatı yolu", A9: "Proqramlaşdırma əsası", A10: "Şəbəkə yolu", A11: "Təhlükəsizlik yolu", A12: "Təhlükəsizlik və riyaziyyat", A13: "Data yolu", A14: "Data və riyaziyyat", A15: "Biznes yolu", A16: "Magistratura hazırlığı", A17: "Magistratura GPA", A18: "İşə hazırlıq", A19: "Startap", A20: "Əlavə yük", A21: "Şəbəkə əsasları", A22: "Erkən karyera hazırlığı", A23: "Davamiyyət həddi", A24: "Bir neçə borc"
+        },
+        advice: {
+          A1: "Akademik məsləhətçi ilə bu həftə görüşün və semestr üçün yazılı bərpa planı qurun.",
+          A2: "Borcunuz olan fənnə ilk imkanda yenidən qeydiyyatdan keçin və dərs materiallarını əvvəlcədən təkrarlayın.",
+          A3: "Borclar bağlanmasa, buraxılış işinə buraxılmaya bilərsiniz. İlk növbədə borclarınızı bağlayın.",
+          A4: "Davamiyyət 75%-dən aşağıdır və imtahana buraxılmamaq riski var. Buraxdığınız dərslərlə bağlı müəllimlə danışın.",
+          A5: "Həftəlik iş saatını azaltmağı və ya çevik qrafikə keçməyi düşünün. İş yükü ballarınıza təsir edə bilər.",
+          A6: "GPA 2.5-dən aşağıdır və təqaüdü itirmək riski var. Təqaüd şərtlərini dekanlıqdan dəqiqləşdirin.",
+          A7: "Fərqlənmə təqaüdü və tədqiqat qrupuna qoşulmaq üçün müraciət edin.",
+          A8: "Backend yönümlü seçmə fənn götürün (C#, ASP.NET), GitHub-da portfolio yaradın və yay təcrübə proqramı axtarın.",
+          A9: "Əvvəlcə proqramlaşdırma əsaslarını təkrar edin və kiçik layihələr yazın, sonra seçmə fənlərə keçin.",
+          A10: "Şəbəkə laboratoriyasında iştirak edin və CCNA səviyyəli kursa hazırlaşın.",
+          A11: "Kriptoqrafiya üzrə seçmə fənn götürün və CTF yarışlarında iştirak edin.",
+          A12: "Kriptoqrafiyadan əvvəl diskret riyaziyyatı gücləndirin, çünki bu sahənin əsasını təşkil edir.",
+          A13: "Statistika, Python və maşın öyrənməsi kurslarına yazılın, açıq məlumat bazaları ilə kiçik layihə hazırlayın.",
+          A14: "Data (verilənlər) sahəsi üçün əvvəlcə riyaziyyat və statistika əsaslarını tamamlayın.",
+          A15: "Biznes modelləşdirmə fənninə diqqət yetirin və startap müsabiqələrində komandaya qoşulun.",
+          A16: "IELTS hazırlığına başlayın, tövsiyə məktubları və qrant imkanlarını araşdırın.",
+          A17: "Magistratura üçün GPA-nı ən azı 3.0 səviyyəsinə qaldırmağı hədəfləyin. Seçmə fənləri diqqətlə seçin.",
+          A18: "Təcrübə proqramı tapın, CV və portfolio hazırlayın, sahənizə uyğun müsahibəyə hazırlaşın.",
+          A19: "MVP hazırlayın, mentor tapın və komanda ilə təqdimat məşqi edin.",
+          A20: "Göstəricilər yaxşıdır və boş vaxt var. Əlavə bir seçmə fənn və ya könüllü layihə götürmək mümkündür.",
+          A21: "Kompüter şəbəkələrinin əsaslarını öyrənin və Packet Tracer ilə sadə topologiyalar qurun.",
+          A22: "Kiçik layihələrlə portfolio yığmağa başlayın. Təcrübə proqramına hazırlaşmağın ən yaxşı vaxtıdır.",
+          A23: "Davamiyyət 75% həddinə yaxındır. Növbəti dərsləri buraxmamağa çalışın.",
+          A24: "Bir neçə borcunuz var. Dekanlıqla təkrar qeydiyyat qrafikini dəqiqləşdirin və borcları prioritet sırası ilə bağlayın."
+        },
+        derive: {
+          D1: "standing=excellent", D2: "standing=good", D3: "standing=satisfactory", D4: "standing=unsatisfactory",
+          D5: "risk=high", D6: "risk=high", D7: "risk=high", D8: "overload=yes", D9: "honors=eligible"
+        },
+        testNames: ["Yüksək riskli 4-cü kurs", "Fərqlənən proqramçı (3 dövrlük zəncir)", "Magistratura namizədi", "İnkar şərti: boş vaxtı olan 1-ci kurs", "Əla GPA, zəif davamiyyət", "Əla GPA, lakin bir borc"],
+        testSummary: "%1 / %2 ssenari gözlənilən nəticəni verir. Yoxlama səhifə açılarkən avtomatik aparılır.",
+        passed: "Keçdi", failedTest: "Keçmədi", low: "aşağı", medium: "orta", high: "yüksək", urgent: "Təcili", attention: "Diqqət", progress: "İrəliləyiş",
+        academicStatus: "Akademik vəziyyət", riskLevel: "Risk səviyyəsi", adviceCount: "Tövsiyə sayı", noAdvice: "Bu məlumatlara uyğun qayda tapılmadı.",
+        whyAdvice: "Niyə bu tövsiyə?", inferenceTrace: "Nəticə çıxarma izi", rulesWord: "qayda", cyclesWord: "dövr", cycleWord: "Dövr",
+        recommendation: "tövsiyə", newFact: "Yeni fakt", basedOnConditions: "Qayda %1 (%2): %3", resultWord: "Nəticə", currentWord: "indi",
+        hypothesisTrue: "Hipotez təsdiqləndi: qayda işləyir.", hypothesisFalse: "Hipotez təsdiqlənmədi: qayda işləmir.",
+        couldBreakRule: "Bu şərti poza biləcək qayda: ", satisfied: "ödənir", notSatisfied: "ödənmir",
+        planAttendance: "Davamiyyəti 80%-ə qaldırmaq", planDebts: "Bütün borcları bağlamaq", planGpa25: "GPA-nı 2.5-ə qaldırmaq",
+        planGpa30: "GPA-nı 3.0 səviyyəsinə qaldırmaq", planWorkhours: "İş saatını 19-a endirmək", planAll: "Bütün dəyişiklikləri birlikdə etmək",
+        improvementTitle: "Vəziyyəti nə yaxşılaşdırar?", warning: "Xəbərdarlıq", urgentLabel: "təcili", tryIt: "Sınaqdan keçir",
+        copyReport: "Hesabatı kopyala", printPdf: "Çap et / PDF", copied: "Kopyalandı", copyFailed: "Kopyalamaq mümkün olmadı",
+        reportTitle: "AKADEMİK MƏSLƏHƏT HESABATI", filterNoResults: "Uyğun qayda tapılmadı. Axtarışı dəyişin.",
+        proofSelectLabel: "Yoxlanacaq qayda", chainLabel: "Qaydaların zəncirvari işləməsinə nümunə",
+        kbStats: "Bilik bazasında %1 qayda var. Yeni fakt çıxaran: %2, tövsiyə verən: %3. Göstərilən: %4."
+      },
+      en: {
+        pageTitle: "Academic Advisor: Rule-Based Expert System", brand: "Academic Advisor", languageLabel: "Language", searchLabel: "Search rules", filterLabel: "Rule type",
+        navHow: "How it works", navProof: "Proof tree", navKb: "Knowledge base", navTests: "Tests", navTool: "Try the system",
+        themeDark: "Switch to dark mode", themeLight: "Switch to light mode",
+        heroEyebrow: "A rule-based academic advisor for students", heroTitle: "Which subject should you take, and which path should you choose?",
+        heroText: "Enter your details. The expert system applies rules, gives prioritized recommendations, and explains each one.",
+        heroCta: "Get advice", heroFact: "GPA 1.8, 3 failed courses", heroFactCaption: "input facts",
+        heroRisk: "risk: high", heroRiskCaption: "Rules D5 and D6 derived this result",
+        heroAdvice: "Urgent meeting plan", heroAdviceCaption: "Rule A1 made a recommendation",
+        toolTitle: "Try the system", toolLead: "Enter your details in three quick steps. Results update instantly as you make changes.",
+        examples: "Examples:", exampleRisk: "At risk", exampleProgrammer: "High-achieving programmer", exampleMasters: "Preparing for graduate school",
+        back: "Back", next: "Next", seeResult: "View results",
+        howTitle: "How the system makes decisions", howLead: "The engine repeatedly checks the rules in the knowledge base and stops when no new facts are produced.",
+        factsTitle: "Facts", factsText: "Inputs such as GPA, failed courses, attendance, work hours, and interests are stored in working memory.",
+        rulesTitle: "Rules", rulesText: "Each rule has an “IF condition, THEN result” form. A fired rule can add a new fact, which may trigger further rules.",
+        adviceTitle: "Recommendations and explanations", adviceText: "Recommendations are sorted by priority. Each one shows which rule fired and which conditions were met.",
+        proofTitle: "Why did it work — or not?", proofLead: "Backward chaining: select a rule and the system will check your current details against the conditions needed to prove its result.",
+        kbTitle: "Knowledge base", searchPlaceholder: "Search rules, e.g. GPA", filterAll: "All", filterFacts: "Derives a fact", filterAdvice: "Gives advice",
+        architectureTitle: "System architecture", architectureLead: "The classic expert-system components and their equivalents in this project.",
+        component: "Component", purpose: "Purpose", inProject: "In this project",
+        archKnowledge: "Knowledge base", archKnowledgePurpose: "Stores domain knowledge", archKnowledgeProject: "IF–THEN rules (DERIVE and ADVICE)",
+        archMemory: "Working memory", archMemoryPurpose: "Stores current facts", archMemoryProject: "Student data and derived facts",
+        archEngine: "Inference engine", archEnginePurpose: "Fires rules", archEngineProject: "Forward and backward chaining",
+        archConflict: "Conflict resolution", archConflictPurpose: "Determines rule firing and result display order", archConflictProject: "Each rule fires once; recommendations are prioritized",
+        archExplanation: "Explanation subsystem", archExplanationPurpose: "Justifies decisions", archExplanationProject: "“Why this recommendation?”, inference trace, and proof tree",
+        archInterface: "User interface", archInterfacePurpose: "Collects input and displays results", archInterfaceProject: "Step-by-step form and report",
+        limitations: "Limitations: rules and thresholds are examples and should be checked against the university's official regulations. The system does not account for uncertainty (probability or confidence levels).",
+        testsTitle: "Test scenarios", scenario: "Scenario", shouldFire: "Should fire", shouldNotFire: "Should not fire", result: "Result",
+        footer: "Educational project: rule-based expert system. Recommendations are for guidance only. Contact your faculty office and academic advisor for official decisions.",
+        fieldYear: "Study year", fieldGpa: "GPA", fieldFailed: "Failed courses", fieldAttendance: "Attendance", fieldWorkhours: "Weekly work hours",
+        fieldScholarship: "Do you receive a scholarship?", fieldProgpass: "Have you passed programming?", fieldMathpass: "Have you passed mathematics?",
+        fieldInterest: "Area of interest", fieldGoal: "Primary goal", hintGpa: "Current cumulative GPA", hintAttendance: "Below 75%, you may be at risk of being barred from exams",
+        optionYes: "Yes", optionNo: "No", optionSoftware: "Software", optionNetwork: "Networks", optionSecurity: "Cybersecurity",
+        optionData: "Data and AI", optionBusiness: "Business and startups", optionJob: "Find a job", optionMaster: "Graduate school", optionStartup: "Start a startup", hoursUnit: " hrs", andWord: "and",
+        stepAcademic: "Academics", stepLife: "Life and work", stepFuture: "Future",
+        fieldNames: { year: "year", gpa: "GPA", failed: "failed courses", attendance: "attendance", workhours: "work hours", interest: "interest", goal: "goal", progpass: "programming", mathpass: "mathematics", scholarship: "scholarship", standing: "standing", risk: "risk", overload: "overload", honors: "honors" },
+        valueNames: { excellent: "excellent", good: "good", satisfactory: "satisfactory", unsatisfactory: "unsatisfactory", high: "high", yes: "yes", no: "no", eligible: "eligible", software: "software", network: "networks", security: "cybersecurity", data: "data and AI", business: "business", job: "employment", master: "graduate school", startup: "startup", yoxdur: "none" },
+        ruleNames: {
+          D1: "Excellent standing", D2: "Good standing", D3: "Satisfactory standing", D4: "Unsatisfactory standing", D5: "Low GPA risk", D6: "Multiple failed courses risk", D7: "Attendance risk", D8: "Overload risk", D9: "Honors candidate",
+          A1: "Urgent meeting", A2: "One failed course", A3: "Graduation project", A4: "Attendance", A5: "Workload", A6: "Scholarship risk", A7: "Honors", A8: "Software pathway", A9: "Programming fundamentals", A10: "Networking pathway", A11: "Cybersecurity pathway", A12: "Cybersecurity and math", A13: "Data pathway", A14: "Data and math", A15: "Business pathway", A16: "Graduate school preparation", A17: "Graduate school GPA", A18: "Career preparation", A19: "Startup", A20: "Additional workload", A21: "Networking fundamentals", A22: "Early career preparation", A23: "Attendance threshold", A24: "Multiple failed courses"
+        },
+        advice: {
+          A1: "Meet with an academic advisor this week and create a written recovery plan for the semester.",
+          A2: "Re-enroll in the failed course at the earliest opportunity and review the course materials in advance.",
+          A3: "You may not be allowed to start your graduation project until failed courses are cleared. Prioritize clearing them.",
+          A4: "Attendance is below 75%, putting you at risk of being barred from exams. Speak with your instructor about missed classes.",
+          A5: "Consider reducing your weekly work hours or switching to a flexible schedule. Your workload may affect your grades.",
+          A6: "Your GPA is below 2.5, putting your scholarship at risk. Confirm the scholarship requirements with your faculty office.",
+          A7: "Apply for an honors scholarship and consider joining a research group.",
+          A8: "Choose a backend-focused elective (C#, ASP.NET), build a GitHub portfolio, and look for a summer internship.",
+          A9: "Review programming fundamentals and build small projects before moving on to electives.",
+          A10: "Join a networking lab and prepare for a CCNA-level course.",
+          A11: "Take a cryptography elective and participate in CTF competitions.",
+          A12: "Strengthen discrete mathematics before studying cryptography; it is foundational to the field.",
+          A13: "Take statistics, Python, and machine-learning courses, and build a small project with open datasets.",
+          A14: "Build your mathematics and statistics fundamentals before pursuing data-related studies.",
+          A15: "Focus on business modeling and join a team for a startup competition.",
+          A16: "Start preparing for IELTS and explore recommendation letters and grant opportunities.",
+          A17: "Aim to raise your GPA to at least 3.0 for graduate school. Choose electives carefully.",
+          A18: "Find an internship, prepare your CV and portfolio, and practice for interviews in your field.",
+          A19: "Build an MVP, find a mentor, and rehearse a presentation with your team.",
+          A20: "Your results are strong and you have spare time. Consider an extra elective or volunteer project.",
+          A21: "Learn computer networking fundamentals and build simple topologies with Packet Tracer.",
+          A22: "Start building a portfolio with small projects. This is a great time to prepare for internships.",
+          A23: "Your attendance is close to the 75% threshold. Try not to miss upcoming classes.",
+          A24: "You have multiple failed courses. Confirm the retake schedule with your faculty office and clear courses by priority."
+        },
+        derive: {
+          D1: "standing=excellent", D2: "standing=good", D3: "standing=satisfactory", D4: "standing=unsatisfactory",
+          D5: "risk=high", D6: "risk=high", D7: "risk=high", D8: "overload=yes", D9: "honors=eligible"
+        },
+        testNames: ["High-risk fourth-year student", "High-achieving programmer (3-cycle chain)", "Graduate-school candidate", "Negation: first-year student with spare time", "Excellent GPA, poor attendance", "Excellent GPA, one failed course"],
+        testSummary: "%1 / %2 scenarios produced the expected result. Tests run automatically when the page loads.",
+        passed: "Passed", failedTest: "Failed", low: "low", medium: "medium", high: "high", urgent: "Urgent", attention: "Attention", progress: "Progress",
+        academicStatus: "Academic standing", riskLevel: "Risk level", adviceCount: "Recommendations", noAdvice: "No rules matched these inputs.",
+        whyAdvice: "Why this recommendation?", inferenceTrace: "Inference trace", rulesWord: "rules", cyclesWord: "cycles", cycleWord: "Cycle",
+        recommendation: "recommendation", newFact: "New fact", basedOnConditions: "Rule %1 (%2): %3", resultWord: "Result", currentWord: "now",
+        hypothesisTrue: "Hypothesis confirmed: the rule fires.", hypothesisFalse: "Hypothesis not confirmed: the rule does not fire.",
+        couldBreakRule: "Rule that could make this condition false: ", satisfied: "satisfied", notSatisfied: "not satisfied",
+        planAttendance: "Raise attendance to 80%", planDebts: "Clear all failed courses", planGpa25: "Raise GPA to 2.5",
+        planGpa30: "Raise GPA to 3.0", planWorkhours: "Reduce work hours to 19", planAll: "Apply all changes together",
+        improvementTitle: "What could improve your standing?", warning: "Warnings", urgentLabel: "urgent", tryIt: "Try this",
+        copyReport: "Copy report", printPdf: "Print / PDF", copied: "Copied", copyFailed: "Could not copy",
+        reportTitle: "ACADEMIC ADVISING REPORT", filterNoResults: "No matching rules. Try a different search.",
+        proofSelectLabel: "Rule to check", chainLabel: "Example of rule chaining",
+        kbStats: "The knowledge base contains %1 rules. Fact-deriving: %2; recommendations: %3. Showing: %4."
+      },
+      ru: {
+        pageTitle: "Академический консультант: экспертная система на основе правил", brand: "Академический консультант", languageLabel: "Язык", searchLabel: "Поиск правил", filterLabel: "Тип правила",
+        navHow: "Как это работает", navProof: "Дерево доказательств", navKb: "База знаний", navTests: "Тесты", navTool: "Попробовать систему",
+        themeDark: "Включить тёмную тему", themeLight: "Включить светлую тему",
+        heroEyebrow: "Академический консультант для студентов на основе правил", heroTitle: "Какой предмет выбрать и какой путь избрать?",
+        heroText: "Введите свои данные. Экспертная система применяет правила, выдаёт рекомендации по приоритету и объясняет каждую из них.",
+        heroCta: "Получить совет", heroFact: "GPA 1.8, долгов: 3", heroFactCaption: "входные факты",
+        heroRisk: "риск: высокий", heroRiskCaption: "Правила D5 и D6 вывели этот результат",
+        heroAdvice: "План срочной встречи", heroAdviceCaption: "Правило A1 выдало рекомендацию",
+        toolTitle: "Попробуйте систему", toolLead: "Введите данные за три коротких шага. Результаты обновляются сразу после каждого изменения.",
+        examples: "Примеры:", exampleRisk: "В группе риска", exampleProgrammer: "Успешный программист", exampleMasters: "Готовится к магистратуре",
+        back: "Назад", next: "Далее", seeResult: "Посмотреть результат",
+        howTitle: "Как система принимает решения", howLead: "Механизм многократно проверяет правила в базе знаний и останавливается, когда новые факты больше не появляются.",
+        factsTitle: "Факты", factsText: "Введённые данные — GPA, долги, посещаемость, рабочие часы и интересы — сохраняются в рабочей памяти.",
+        rulesTitle: "Правила", rulesText: "Каждое правило имеет вид «ЕСЛИ условие, ТО результат». Сработавшее правило может добавить новый факт, который активирует следующие правила.",
+        adviceTitle: "Рекомендации и объяснения", adviceText: "Рекомендации упорядочены по приоритету. Для каждой указано, какое правило сработало и какие условия были выполнены.",
+        proofTitle: "Почему сработало или нет?", proofLead: "Обратный вывод: выберите правило, и система проверит ваши данные на соответствие условиям, необходимым для подтверждения результата.",
+        kbTitle: "База знаний", searchPlaceholder: "Поиск правил, например: GPA", filterAll: "Все", filterFacts: "Выводит факт", filterAdvice: "Даёт рекомендацию",
+        architectureTitle: "Архитектура системы", architectureLead: "Классические компоненты экспертной системы и их аналоги в этом проекте.",
+        component: "Компонент", purpose: "Назначение", inProject: "В проекте",
+        archKnowledge: "База знаний", archKnowledgePurpose: "Хранит знания предметной области", archKnowledgeProject: "Правила ЕСЛИ–ТО (DERIVE и ADVICE)",
+        archMemory: "Рабочая память", archMemoryPurpose: "Хранит текущие факты", archMemoryProject: "Данные студента и выведенные факты",
+        archEngine: "Механизм вывода", archEnginePurpose: "Запускает правила", archEngineProject: "Прямой и обратный вывод",
+        archConflict: "Разрешение конфликтов", archConflictPurpose: "Определяет порядок срабатывания правил и отображения результатов", archConflictProject: "Каждое правило срабатывает один раз; рекомендации отсортированы по приоритету",
+        archExplanation: "Подсистема объяснений", archExplanationPurpose: "Обосновывает решение", archExplanationProject: "«Почему эта рекомендация?», ход вывода и дерево доказательств",
+        archInterface: "Пользовательский интерфейс", archInterfacePurpose: "Собирает данные и показывает результат", archInterfaceProject: "Пошаговая форма и отчёт",
+        limitations: "Ограничения: правила и пороговые значения приведены для примера и должны быть сверены с официальными правилами университета. Система не учитывает неопределённость (вероятность или степень уверенности).",
+        testsTitle: "Тестовые сценарии", scenario: "Сценарий", shouldFire: "Должно сработать", shouldNotFire: "Не должно сработать", result: "Результат",
+        footer: "Учебный проект: экспертная система на основе правил. Рекомендации носят справочный характер. За официальным решением обратитесь в деканат и к академическому консультанту.",
+        fieldYear: "Курс", fieldGpa: "GPA", fieldFailed: "Количество задолженностей", fieldAttendance: "Посещаемость", fieldWorkhours: "Рабочие часы в неделю",
+        fieldScholarship: "Получаете стипендию?", fieldProgpass: "Сдали курс по программированию?", fieldMathpass: "Сдали курс по математике?",
+        fieldInterest: "Область интересов", fieldGoal: "Основная цель", hintGpa: "Текущий средний балл", hintAttendance: "При посещаемости ниже 75% есть риск недопуска к экзаменам",
+        optionYes: "Да", optionNo: "Нет", optionSoftware: "Разработка ПО", optionNetwork: "Сети", optionSecurity: "Кибербезопасность",
+        optionData: "Данные и ИИ", optionBusiness: "Бизнес и стартапы", optionJob: "Найти работу", optionMaster: "Магистратура", optionStartup: "Создать стартап", hoursUnit: " ч", andWord: "и",
+        stepAcademic: "Учёба", stepLife: "Работа и жизнь", stepFuture: "Будущее",
+        fieldNames: { year: "курс", gpa: "GPA", failed: "задолженности", attendance: "посещаемость", workhours: "рабочие часы", interest: "интерес", goal: "цель", progpass: "программирование", mathpass: "математика", scholarship: "стипендия", standing: "успеваемость", risk: "риск", overload: "перегрузка", honors: "отличие" },
+        valueNames: { excellent: "отличная", good: "хорошая", satisfactory: "удовлетворительная", unsatisfactory: "неудовлетворительная", high: "высокий", yes: "да", no: "нет", eligible: "кандидат", software: "разработка ПО", network: "сети", security: "кибербезопасность", data: "данные и ИИ", business: "бизнес", job: "трудоустройство", master: "магистратура", startup: "стартап", yoxdur: "нет данных" },
+        ruleNames: {
+          D1: "Отличная успеваемость", D2: "Хорошая успеваемость", D3: "Удовлетворительная успеваемость", D4: "Неудовлетворительная успеваемость", D5: "Риск низкого GPA", D6: "Риск из-за нескольких долгов", D7: "Риск из-за посещаемости", D8: "Риск перегрузки", D9: "Кандидат на отличную успеваемость",
+          A1: "Срочная встреча", A2: "Одна задолженность", A3: "Выпускная работа", A4: "Посещаемость", A5: "Рабочая нагрузка", A6: "Риск потери стипендии", A7: "Отличная успеваемость", A8: "Направление разработки ПО", A9: "Основы программирования", A10: "Направление сетей", A11: "Направление кибербезопасности", A12: "Кибербезопасность и математика", A13: "Направление анализа данных", A14: "Данные и математика", A15: "Направление бизнеса", A16: "Подготовка к магистратуре", A17: "GPA для магистратуры", A18: "Подготовка к карьере", A19: "Стартап", A20: "Дополнительная нагрузка", A21: "Основы сетей", A22: "Ранняя подготовка к карьере", A23: "Порог посещаемости", A24: "Несколько задолженностей"
+        },
+        advice: {
+          A1: "На этой неделе встретьтесь с академическим консультантом и составьте письменный план восстановления на семестр.",
+          A2: "Запишитесь повторно на курс с задолженностью при первой возможности и заранее повторите учебные материалы.",
+          A3: "Пока задолженности не закрыты, вас могут не допустить к выпускной работе. В первую очередь закройте долги.",
+          A4: "Посещаемость ниже 75%, поэтому есть риск недопуска к экзаменам. Обсудите пропущенные занятия с преподавателем.",
+          A5: "Подумайте о сокращении рабочих часов в неделю или переходе на гибкий график. Нагрузка может повлиять на оценки.",
+          A6: "GPA ниже 2.5, поэтому есть риск потерять стипендию. Уточните условия её получения в деканате.",
+          A7: "Подайте заявку на стипендию за отличную успеваемость и рассмотрите возможность вступить в исследовательскую группу.",
+          A8: "Выберите факультатив по backend-разработке (C#, ASP.NET), создайте портфолио на GitHub и поищите летнюю стажировку.",
+          A9: "Повторите основы программирования и создайте небольшие проекты, прежде чем переходить к факультативам.",
+          A10: "Участвуйте в сетевой лаборатории и подготовьтесь к курсу уровня CCNA.",
+          A11: "Выберите факультатив по криптографии и участвуйте в соревнованиях CTF.",
+          A12: "Укрепите знания дискретной математики перед изучением криптографии — это основа данной области.",
+          A13: "Изучайте статистику, Python и машинное обучение; создайте небольшой проект на открытых данных.",
+          A14: "Перед изучением анализа данных укрепите основы математики и статистики.",
+          A15: "Сосредоточьтесь на бизнес-моделировании и присоединитесь к команде для участия в стартап-конкурсе.",
+          A16: "Начните готовиться к IELTS, изучите требования к рекомендательным письмам и возможности грантов.",
+          A17: "Для поступления в магистратуру постарайтесь повысить GPA как минимум до 3.0. Внимательно выбирайте факультативы.",
+          A18: "Найдите стажировку, подготовьте резюме и портфолио, потренируйтесь проходить собеседования по своей специальности.",
+          A19: "Создайте MVP, найдите наставника и отрепетируйте презентацию с командой.",
+          A20: "У вас хорошие показатели и есть свободное время. Можно выбрать дополнительный факультатив или волонтёрский проект.",
+          A21: "Изучите основы компьютерных сетей и создайте простые топологии в Packet Tracer.",
+          A22: "Начните собирать портфолио из небольших проектов. Сейчас хорошее время для подготовки к стажировке.",
+          A23: "Посещаемость близка к порогу 75%. Старайтесь не пропускать следующие занятия.",
+          A24: "У вас несколько задолженностей. Уточните график пересдач в деканате и закрывайте долги по приоритету."
+        },
+        derive: {
+          D1: "standing=excellent", D2: "standing=good", D3: "standing=satisfactory", D4: "standing=unsatisfactory",
+          D5: "risk=high", D6: "risk=high", D7: "risk=high", D8: "overload=yes", D9: "honors=eligible"
+        },
+        testNames: ["Студент 4-го курса с высоким риском", "Успешный программист (цепочка из 3 циклов)", "Кандидат в магистратуру", "Отрицательное условие: первокурсник со свободным временем", "Отличный GPA, низкая посещаемость", "Отличный GPA, одна задолженность"],
+        testSummary: "%1 / %2 сценариев дали ожидаемый результат. Тесты запускаются автоматически при открытии страницы.",
+        passed: "Пройден", failedTest: "Не пройден", low: "низкий", medium: "средний", high: "высокий", urgent: "Срочно", attention: "Внимание", progress: "Развитие",
+        academicStatus: "Успеваемость", riskLevel: "Уровень риска", adviceCount: "Рекомендации", noAdvice: "Для этих данных подходящих правил не найдено.",
+        whyAdvice: "Почему эта рекомендация?", inferenceTrace: "Ход вывода", rulesWord: "правил", cyclesWord: "циклов", cycleWord: "Цикл",
+        recommendation: "рекомендация", newFact: "Новый факт", basedOnConditions: "Правило %1 (%2): %3", resultWord: "Результат", currentWord: "сейчас",
+        hypothesisTrue: "Гипотеза подтверждена: правило срабатывает.", hypothesisFalse: "Гипотеза не подтверждена: правило не срабатывает.",
+        couldBreakRule: "Правило, которое может нарушить это условие: ", satisfied: "выполнено", notSatisfied: "не выполнено",
+        planAttendance: "Повысить посещаемость до 80%", planDebts: "Закрыть все задолженности", planGpa25: "Повысить GPA до 2.5",
+        planGpa30: "Повысить GPA до 3.0", planWorkhours: "Сократить рабочие часы до 19", planAll: "Применить все изменения вместе",
+        improvementTitle: "Что поможет улучшить ситуацию?", warning: "Предупреждения", urgentLabel: "срочно", tryIt: "Проверить",
+        copyReport: "Копировать отчёт", printPdf: "Печать / PDF", copied: "Скопировано", copyFailed: "Не удалось скопировать",
+        reportTitle: "ОТЧЁТ АКАДЕМИЧЕСКОГО КОНСУЛЬТАНТА", filterNoResults: "Подходящих правил нет. Измените запрос.",
+        proofSelectLabel: "Правило для проверки", chainLabel: "Пример цепочки правил",
+        kbStats: "В базе знаний: %1 правил. Вывод фактов: %2; рекомендации: %3. Показано: %4."
+      }
+    };
+    var currentLang = "az";
+    function tr(key) { return I18N[currentLang][key] || I18N.az[key] || key }
+    function nm(v) { return I18N[currentLang].valueNames[v] || v }
+    function fieldName(k) { return I18N[currentLang].fieldNames[k] || k }
+    function ruleName(id) { return I18N[currentLang].ruleNames[id] || id }
+    function ruleResult(id) {
+      var d = I18N[currentLang].derive[id];
+      if (d) { var p = d.split("="); return fieldName(p[0]) + ": " + nm(p[1]) }
+      return I18N[currentLang].advice[id] || ""
+    }
+    function localizePage() {
+      document.documentElement.lang = currentLang;
+      document.title = tr("pageTitle");
+      document.querySelectorAll("[data-i18n]").forEach(function (e) { e.textContent = tr(e.dataset.i18n) });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(function (e) { e.placeholder = tr(e.dataset.i18nPlaceholder) });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (e) { e.setAttribute("aria-label", tr(e.dataset.i18nAria)) });
+      document.getElementById("themeToggle").setAttribute("aria-label", tr(document.documentElement.dataset.theme == "dark" ? "themeLight" : "themeDark"));
+      document.getElementById("themeToggle").title = tr(document.documentElement.dataset.theme == "dark" ? "themeLight" : "themeDark");
+      document.getElementById("themeToggle").textContent = document.documentElement.dataset.theme == "dark" ? "☀" : "☾";
+    }
+    function loadPreference(key) {
+      try { return localStorage.getItem(key) }
+      catch (error) { console.warn("Could not read saved preferences.", error); return null }
+    }
+    function savePreference(key, value) {
+      try { localStorage.setItem(key, value) }
+      catch (error) { console.warn("Could not save preferences.", error) }
+    }
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      savePreference("advisor-theme", theme);
+      localizePage();
+    }
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "az";
+      savePreference("advisor-language", currentLang);
+      document.getElementById("language").value = currentLang;
+      localizePage();
+      buildForm();
+      showStep(cur);
+      render();
+      kb();
+      tests();
+      populateGoalSelect();
+    }
+    function cmp(a, op, b) { if (!isNaN(parseFloat(a)) && !isNaN(parseFloat(b))) { a = parseFloat(a); b = parseFloat(b) } return op == ">=" ? a >= b : op == "<=" ? a <= b : op == ">" ? a > b : op == "<" ? a < b : op == "==" ? a == b : a != b }
+    function match(r, facts) { return r.c.map(function (c) { var h = c.k in facts; return { c: c, val: h ? facts[c.k] : "yoxdur", ok: c.op == "!=" ? facts[c.k] != c.v : h && cmp(facts[c.k], c.op, c.v) } }) }
+    function ok(x) { return x.ok }
+    // Hər dövr yalnız əvvəlki dövrlərin faktlarını görür. İnkar (!=) şərtli qaydalar yeni fakt qalmayanda yoxlanır.
+    function infer(input) {
+      var facts = Object.assign({}, input), fired = [], derived = {}, done = {}, neg = false, cy = 0;
+      while (true) {
+        var batch = []; RULES.forEach(function (r) { if (done[r.id] || (!neg && r.c.some(function (c) { return c.op == "!=" }))) return; var m = match(r, facts); if (m.every(ok)) batch.push({ r: r, m: m }) });
+        if (!batch.length) { if (neg) break; neg = true; continue }
+        cy++; batch.forEach(function (x) { done[x.r.id] = 1; x.cycle = cy; fired.push(x); if (x.r.t.charAt(0) != "!") { var p = x.r.t.split("="); facts[p[0]] = p[1]; derived[p[0]] = p[1] } })
+      }
+      return { facts: facts, derived: derived, fired: fired, cycles: cy }
+    }
+    function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] }) }
+    function txt(t) { return t.split("|").slice(1).join("|") }
+    function score(inp) { var a = infer(inp).fired.filter(function (x) { return /^!(hi|md)/.test(x.r.t) }); return { n: a.length, h: a.filter(function (x) { return x.r.t.indexOf("!hi") == 0 }).length } }
+    // "Nə dəyişsə?" təhlili
+    function plans() {
+      var g = +S.gpa, c = [];
+      if (+S.attendance < 80) c.push(["planAttendance", { attendance: "80" }]);
+      if (+S.failed > 0) c.push(["planDebts", { failed: "0" }]);
+      if (g < 2.5) c.push(["planGpa25", { gpa: "2.5" }]); else if (g < 3 && (S.goal == "master" || +S.workhours >= 20)) c.push(["planGpa30", { gpa: "3.0" }]);
+      if (+S.workhours >= 20) c.push(["planWorkhours", { workhours: "19" }]);
+      if (c.length > 1) c.push(["planAll", c.reduce(function (a, x) { return Object.assign(a, x[1]) }, {})]);
+      var b = score(S); return c.map(function (x) { var a = score(Object.assign({}, S, x[1])); return { l: x[0], p: x[1], b: b, a: a } }).filter(function (x) { return x.a.n < x.b.n || x.a.h < x.b.h })
+    }
+    // Geriyə zəncirləmə: qaydanın şərtlərini və onları yaradan qaydaları yoxlayır
+    function prove(r, facts, depth) {
+      return "<ul class='tree'>" + match(r, facts).map(function (x) {
+        var sub = "";
+        if (depth < 4) DERIVE.forEach(function (d) { if (d[3] == x.c.k + "=" + x.c.v) { var q = RULES.filter(function (z) { return z.id == d[0] })[0]; sub += "<div class='sub'>" + (x.c.op == "!=" ? tr("couldBreakRule") : "") + d[0] + " → " + esc(ruleResult(d[0])) + prove(q, facts, depth + 1) + "</div>" } });
+        return "<li><b class='" + (x.ok ? "y" : "n") + "'>" + (x.ok ? "✓ " + tr("satisfied") : "✗ " + tr("notSatisfied")) + "</b> <code>" + esc(fieldName(x.c.k) + " " + x.c.op + " " + nm(x.c.v)) + "</code> (" + tr("currentWord") + ": " + esc(nm(x.val)) + ")" + sub + "</li>"
+      }).join("") + "</ul>"
+    }
+    function why() {
+      var id = document.getElementById("goalSel").value, r = RULES.filter(function (z) { return z.id == id })[0], f = infer(S).facts, all = match(r, f).every(ok);
+      document.getElementById("proof").innerHTML = "<p><b class='" + (all ? "y" : "n") + "'>" + (all ? tr("hypothesisTrue") : tr("hypothesisFalse")) + "</b><br>" + esc(ruleResult(r.id)) + "</p>" + prove(r, f, 0)
+    }
+    var TESTS = [["Yüksək riskli 4-cü kurs", 1, {}, ["D4", "D5", "D8", "A1", "A3", "A4", "A5", "A6", "A24"], ["A2", "A7"]],
+    ["Fərqlənən proqramçı (3 dövrlük zəncir)", 2, {}, ["D1", "D9", "A7", "A8", "A18"], ["A1"]],
+    ["Magistratura namizədi", 3, {}, ["A11", "A16"], ["A17"]],
+    ["İnkar şərti: boş vaxtı olan 1-ci kurs", 2, { year: "1", gpa: "2.8", workhours: "0" }, ["D2", "A20", "A22"], ["A1", "A7"]],
+    ["Əla GPA, zəif davamiyyət", 2, { attendance: "70" }, ["D7", "A1", "A4"], ["A7", "A20"]],
+    ["Əla GPA, lakin bir borc", 2, { failed: "1" }, ["D1", "A2"], ["D9", "A7"]]];
+    function tests() {
+      var n = 0, rows = TESTS.map(function (t, i) { var ids = infer(Object.assign({}, S, PRE[t[1]], t[2])).fired.map(function (x) { return x.r.id }), has = function (i) { return ids.indexOf(i) > -1 }, p = t[3].every(has) && !t[4].some(has); n += p; return "<tr><td>" + tr("testNames")[i] + "</td><td>" + t[3].join(", ") + "</td><td>" + t[4].join(", ") + "</td><td><b class='" + (p ? "y" : "n") + "'>" + (p ? tr("passed") : tr("failedTest")) + "</b></td></tr>" });
+      document.getElementById("tt").innerHTML = rows.join(""); document.getElementById("tc").textContent = tr("testSummary").replace("%1", n).replace("%2", TESTS.length)
+    }
+    function report() { var r = infer(S), o = [tr("reportTitle"), ""]; Object.keys(S).forEach(function (k) { o.push(fieldName(k) + ": " + nm(S[k])) }); o.push(""); r.fired.forEach(function (x) { if (x.r.t.charAt(0) == "!") o.push("[" + x.r.id + "] " + ruleResult(x.r.id)) }); return o.join("\n") }
+    function cond(m) { return m.map(function (x) { return "<code>" + esc(fieldName(x.c.k) + " " + x.c.op + " " + nm(x.c.v)) + "</code> (" + tr("currentWord") + ": " + esc(nm(x.val)) + ")" }).join(" " + tr("andWord") + " ") }
+    // Forma
+    var S = { year: "3", gpa: "3.0", failed: "0", attendance: "90", workhours: "0", scholarship: "no", progpass: "yes", mathpass: "yes", interest: "software", goal: "job" };
+    var YN = [["yes", "Bəli"], ["no", "Xeyr"]];
+    var STEPS = ["stepAcademic", "stepLife", "stepFuture"];
+    var F = [[{ k: "year", l: "Kurs", t: "s", o: [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]] }, { k: "gpa", l: "GPA", t: "r", min: 0, max: 4, st: .1, u: " / 4", h: "Cari ümumi orta bal" }, { k: "failed", l: "Borc fənn sayı", t: "r", min: 0, max: 8, st: 1, u: "" }, { k: "attendance", l: "Davamiyyət", t: "r", min: 40, max: 100, st: 1, u: "%", h: "75%-dən aşağı olduqda imtahana buraxılmamaq riski yaranır" }],
+    [{ k: "workhours", l: "Həftəlik iş saatı", t: "r", min: 0, max: 40, st: 1, u: " saat" }, { k: "scholarship", l: "Təqaüd alırsınız?", t: "s", o: YN }, { k: "progpass", l: "Proqramlaşdırma fənnindən keçmisiniz?", t: "s", o: YN }, { k: "mathpass", l: "Riyaziyyat fənnindən keçmisiniz?", t: "s", o: YN }],
+    [{ k: "interest", l: "Maraq sahəsi", t: "s", c: 1, o: [["software", "Proqram təminatı"], ["network", "Şəbəkələr"], ["security", "Kibertəhlükəsizlik"], ["data", "Data və süni intellekt"], ["business", "Biznes və startap"]] }, { k: "goal", l: "Əsas məqsəd", t: "s", c: 1, o: [["job", "İşə düzəlmək"], ["master", "Magistratura"], ["startup", "Startap qurmaq"]] }]];
+    var cur = 0;
+    var FIELD_KEYS = { year: "fieldYear", gpa: "fieldGpa", failed: "fieldFailed", attendance: "fieldAttendance", workhours: "fieldWorkhours", scholarship: "fieldScholarship", progpass: "fieldProgpass", mathpass: "fieldMathpass", interest: "fieldInterest", goal: "fieldGoal" };
+    var OPTION_KEYS = { yes: "optionYes", no: "optionNo", software: "optionSoftware", network: "optionNetwork", security: "optionSecurity", data: "optionData", business: "optionBusiness", job: "optionJob", master: "optionMaster", startup: "optionStartup" };
+    function unit(f) { return f.k == "workhours" ? tr("hoursUnit") : f.u }
+    function fmt(k, v) { return k == "gpa" ? parseFloat(v).toFixed(1) : v }
+    function buildForm() {
+      document.getElementById("form").innerHTML = F.map(function (st, i) {
+        return "<div data-s='" + i + "'" + (i ? " hidden" : "") + ">" + st.map(function (f) {
+          var label = tr(FIELD_KEYS[f.k]);
+          if (f.t == "r") return "<div class='f'><label class='lb' for='" + f.k + "'>" + label + "<output id='o_" + f.k + "'>" + fmt(f.k, S[f.k]) + unit(f) + "</output></label><input type='range' id='" + f.k + "' name='" + f.k + "' min='" + f.min + "' max='" + f.max + "' step='" + f.st + "' value='" + S[f.k] + "'>" + (f.h ? "<div class='hint'>" + tr(f.k == "gpa" ? "hintGpa" : "hintAttendance") + "</div>" : "") + "</div>";
+          return "<fieldset class='f'><legend>" + label + "</legend><div class='seg" + (f.c ? " c" : "") + "'>" + f.o.map(function (o) { return "<label><input type='radio' name='" + f.k + "' value='" + o[0] + "'" + (S[f.k] == o[0] ? " checked" : "") + "><span>" + tr(OPTION_KEYS[o[0]] || o[1]) + "</span></label>" }).join("") + "</div></fieldset>"
+        }).join("") + "</div>"
+      }).join("")
+    }
+    function showStep(i) {
+      cur = i; document.querySelectorAll("#form>div").forEach(function (d) { d.hidden = d.dataset.s != i });
+      document.getElementById("steps").innerHTML = STEPS.map(function (s, j) { return "<button data-i='" + j + "'" + (j == i ? " aria-current='step'" : "") + (j < i ? " class='done'" : "") + ">" + (j + 1) + ". " + tr(s) + "</button>" }).join("");
+      document.getElementById("back").style.visibility = i ? "visible" : "hidden"; document.getElementById("next").textContent = i == 2 ? tr("seeResult") : tr("next")
+    }
+    function setAll(p) { for (var k in p) { S[k] = p[k]; document.querySelectorAll("[name=" + k + "]").forEach(function (e) { if (e.type == "radio") e.checked = e.value == p[k]; else { var f = F[0].concat(F[1]).filter(function (x) { return x.k == k })[0]; e.value = p[k]; document.getElementById("o_" + k).textContent = fmt(k, p[k]) + unit(f) } }) } render() }
+    var PRE = { 1: { year: "4", gpa: "1.8", failed: "3", attendance: "68", workhours: "25", interest: "network", goal: "job", progpass: "no", mathpass: "no", scholarship: "yes" }, 2: { year: "3", gpa: "3.8", failed: "0", attendance: "95", workhours: "5", interest: "software", goal: "job", progpass: "yes", mathpass: "yes", scholarship: "yes" }, 3: { year: "4", gpa: "3.4", failed: "0", attendance: "90", workhours: "8", interest: "security", goal: "master", progpass: "yes", mathpass: "yes", scholarship: "no" } };
+    function render() {
+      var r = infer(S), adv = r.fired.filter(function (x) { return x.r.t.charAt(0) == "!" }), o = { hi: 0, md: 1, lo: 2 }, L = { hi: tr("urgent"), md: tr("attention"), lo: tr("progress") };
+      adv.forEach(function (x) { x.lv = x.r.t.slice(1).split("|")[0] }); adv.sort(function (a, b) { return o[a.lv] - o[b.lv] });
+      var d = r.derived, lvl = d.risk == "high" ? 2 : (d.overload == "yes" || d.standing == "satisfactory" || +S.failed > 0 || +S.attendance < 80) ? 1 : 0, LN = [tr("low"), tr("medium"), tr("high")];
+      var h = "<div class='sum'><div class='m'><small>" + tr("academicStatus") + "</small><b>" + nm(d.standing) + "</b></div><div class='m'><small>" + tr("riskLevel") + "</small><b>" + LN[lvl] + "</b><div class='meter l" + lvl + "'><i></i><i></i><i></i></div></div><div class='m'><small>" + tr("adviceCount") + "</small><b>" + adv.length + "</b></div></div>";
+      h += adv.length ? adv.map(function (x) { return "<div class='adv " + x.lv + "'><div class='tag'>" + L[x.lv] + "</div>" + esc(ruleResult(x.r.id)) + "<details><summary>" + tr("whyAdvice") + "</summary>" + esc(tr("basedOnConditions").replace("%1", x.r.id).replace("%2", ruleName(x.r.id)).replace("%3", "")) + cond(x.m) + "</details></div>" }).join("") : "<p class='empty'>" + tr("noAdvice") + "</p>";
+      h += "<details><summary>" + tr("inferenceTrace") + " (" + r.fired.length + " " + tr("rulesWord") + ", " + r.cycles + " " + tr("cyclesWord") + ")</summary>" + r.fired.map(function (x) { var t = x.r.t.charAt(0) == "!" ? tr("recommendation") : tr("newFact") + " <code>" + esc(ruleResult(x.r.id)) + "</code>"; return "<div class='st'><span>" + tr("cycleWord") + " " + x.cycle + "</span><div><b>" + x.r.id + "</b> " + esc(ruleName(x.r.id)) + "<br>" + cond(x.m) + "<br>" + tr("resultWord") + ": " + t + "</div></div>" }).join("") + "</details>";
+      var pl = plans(); if (pl.length) h += "<h3 class='sh'>" + tr("improvementTitle") + "</h3>" + pl.map(function (x, i) { return "<div class='plan'><div><b>" + tr(x.l) + "</b><br><span>" + tr("warning") + ": " + x.b.n + " → " + x.a.n + ", " + tr("urgentLabel") + ": " + x.b.h + " → " + x.a.h + "</span></div><button class='chip' data-pl='" + i + "'>" + tr("tryIt") + "</button></div>" }).join("");
+      h += "<div class='acts'><button class='chip' id='copy'>" + tr("copyReport") + "</button><button class='chip' id='print'>" + tr("printPdf") + "</button></div>";
+      var out = document.getElementById("out"); out.innerHTML = h; why()
+    }
+    function kb() {
+      var q = document.getElementById("q").value.toLowerCase(), t = document.getElementById("ty").value;
+      var rows = DERIVE.map(function (x) { return x.concat("fakt") }).concat(ADVICE.map(function (x) { return x.concat("tövsiyə") })).filter(function (x) { return (!t || x[4] == t) && (x[0] + " " + ruleName(x[0]) + " " + x[2] + " " + ruleResult(x[0])).toLowerCase().indexOf(q) > -1 });
+      document.getElementById("kbt").innerHTML = rows.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + esc(ruleName(x[0])) + "</td><td><code>" + esc(x[2]) + "</code></td><td>" + esc(ruleResult(x[0])) + "</td></tr>" }).join("") || "<tr><td colspan='4' class='empty'>" + tr("filterNoResults") + "</td></tr>";
+      document.getElementById("kbc").textContent = tr("kbStats").replace("%1", RULES.length).replace("%2", DERIVE.length).replace("%3", ADVICE.length).replace("%4", rows.length)
+    }
+    function populateGoalSelect() {
+      var select = document.getElementById("goalSel"), selected = select.value || "A7";
+      select.innerHTML = RULES.map(function (r) { return "<option value='" + r.id + "'" + (r.id == selected ? " selected" : "") + ">" + r.id + ": " + ruleName(r.id) + "</option>" }).join("");
+    }
+    document.getElementById("goalSel").onchange = why;
+    document.getElementById("out").addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.dataset.pl) setAll(plans()[+t.dataset.pl].p);
+      if (t.id == "print") window.print();
+      if (t.id == "copy") {
+        var done = function () { t.textContent = tr("copied") }, old = function () { var a = document.createElement("textarea"); a.value = report(); document.body.appendChild(a); a.select(); if (document.execCommand("copy")) done(); else t.textContent = tr("copyFailed"); a.remove() };
+        if (navigator.clipboard) navigator.clipboard.writeText(report()).then(done, old); else old()
+      }
+    });
+    var savedLanguage = loadPreference("advisor-language");
+    if (I18N[savedLanguage]) currentLang = savedLanguage;
+    var savedTheme = loadPreference("advisor-theme");
+    var initialTheme = savedTheme == "light" || savedTheme == "dark" ? savedTheme : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = initialTheme;
+    document.getElementById("language").value = currentLang;
+    localizePage();
+    populateGoalSelect();
+    buildForm(); showStep(0); render(); kb(); tests();
+    document.getElementById("language").addEventListener("change", function (e) { setLanguage(e.target.value) });
+    document.getElementById("themeToggle").addEventListener("click", function () { setTheme(document.documentElement.dataset.theme == "dark" ? "light" : "dark") });
+    document.getElementById("form").addEventListener("input", function (e) { var n = e.target.name; S[n] = e.target.value; if (e.target.type == "range") { var f = F[0].concat(F[1]).filter(function (x) { return x.k == n })[0]; document.getElementById("o_" + n).textContent = fmt(n, e.target.value) + unit(f) } render() });
+    document.getElementById("steps").addEventListener("click", function (e) { if (e.target.dataset.i !== undefined) showStep(+e.target.dataset.i) });
+    document.getElementById("back").onclick = function () { showStep(cur - 1) };
+    document.getElementById("next").onclick = function () { if (cur < 2) showStep(cur + 1); else document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "start" }) };
+    document.querySelector(".pre").addEventListener("click", function (e) { if (e.target.dataset.p) setAll(PRE[e.target.dataset.p]) });
+    document.getElementById("q").oninput = kb; document.getElementById("ty").onchange = kb;
+  </script>
+</body>
+
+</html>
